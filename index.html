@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>n8n Workflow Setup - Hospital Email Automation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #1a1a2e; color: #eee; }
+        h1 { color: #00d4ff; }
+        h2 { color: #ff6b6b; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card { background: #16213e; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .btn { display: inline-block; padding: 12px 24px; background: #00d4ff; color: #1a1a2e; text-decoration: none; border-radius: 5px; font-weight: bold; margin: 10px 5px; }
+        .btn:hover { background: #00a8cc; }
+        pre { background: #0f3460; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 12px; }
+        code { color: #00d4ff; }
+        .step { border-left: 3px solid #00d4ff; padding-left: 15px; margin: 20px 0; }
+        .warning { background: #ffcc00; color: #1a1a2e; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 n8n Cloud - Hospital Email Outreach Automation</h1>
+        
+        <div class="card">
+            <h2>📥 Download Files</h2>
+            <a href="N8N_SETUP_GUIDE.md" class="btn">📄 Setup Guide (Markdown)</a>
+            <a href="hospital-email-outreach.json" class="btn">📋 Workflow JSON</a>
+        </div>
+        
+        <div class="card">
+            <h2>🚀 Quick Setup Steps</h2>
+            
+            <div class="step">
+                <h3>Step 1: Create n8n Cloud Account</h3>
+                <p>Go to <strong>n8n.io/cloud</strong> and sign up for free</p>
+            </div>
+            
+            <div class="step">
+                <h3>Step 2: Connect Gmail</h3>
+                <p>Settings → Credentials → Gmail OAuth2 → Sign in with Google</p>
+            </div>
+            
+            <div class="step">
+                <h3>Step 3: Import Workflow</h3>
+                <p>Create Workflow → Import from JSON → Upload hospital-email-outreach.json</p>
+            </div>
+            
+            <div class="step">
+                <h3>Step 4: Activate</h3>
+                <p>Click Activate toggle → Set to run daily at 9 AM</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📧 Email Preview</h2>
+            <pre>
+Subject: 🤖 Free AI Voice Agent Demo for Yashoda Hospitals - Hyderabad
+
+Dear Sir/Madam,
+
+I'm Dr. Gajanan M. Sonwane, PhD, a pharmaceutical research scientist 
+with expertise in AI automation...
+
+🎯 Live Demo: https://gajanan8055.github.io/yashoda-voice-agent/
+
+What It Offers:
+• 🎤 Voice interaction (speak or type - no app needed)
+• 📅 Appointment booking assistance
+• 👨‍⚕️ Doctor/specialist matching
+• 🌐 3 languages (English, Telugu, Hindi)
+• 🚑 Emergency routing
+
+Pricing:
+• Pilot (1 month): ₹15,000
+• Annual Standard: ₹25,000/month
+
+Contact:
+📱 +91 8055032265
+📧 gajanansonwane63@gmail.com
+
+Best regards,
+Dr. Gajanan M. Sonwane, PhD
+            </pre>
+        </div>
+        
+        <div class="card">
+            <h2>🎯 Expected Results</h2>
+            <table style="width:100%; border-collapse: collapse;">
+                <tr style="border-bottom: 1px solid #00d4ff;">
+                    <th style="padding: 10px;">Timeline</th>
+                    <th style="padding: 10px;">Leads</th>
+                    <th style="padding: 10px;">Responses</th>
+                    <th style="padding: 10px;">Clients</th>
+                </tr>
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 10px;">Week 1</td>
+                    <td>7</td>
+                    <td>2-3</td>
+                    <td>0-1</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 10px;">Week 2</td>
+                    <td>14</td>
+                    <td>4-6</td>
+                    <td>1-2</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 10px;">Week 3</td>
+                    <td>15</td>
+                    <td>6-8</td>
+                    <td>2-3</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;">Week 4</td>
+                    <td>15 (follow-up)</td>
+                    <td>8-10</td>
+                    <td>3-5</td>
+                </tr>
+            </table>
+            <p style="margin-top: 15px; color: #00d4ff;"><strong>Revenue: 3-5 clients × ₹25,000 = ₹75,000 - ₹1,25,000/month</strong></p>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Start with 1 email/day to avoid Gmail spam filters. Increase after 2 weeks.
+        </div>
+        
+        <div class="card">
+            <h2>📋 Hospital Leads (15)</h2>
+            <ol>
+                <li>Yashoda Hospitals - query@yashodamail.com</li>
+                <li>Kokilaben Hospital - info@kdahmails.com</li>
+                <li>Medanta - contactus@medanta.org</li>
+                <li>Max Healthcare - wecare@maxhealthcare.com</li>
+                <li>Apollo Hospitals - info@apollohospitals.com</li>
+                <li>MIOT International - info@miotinternational.com</li>
+                <li>Manipal Hospital - info@manipalhospitals.com</li>
+                <li>Narayana Health - info@narayanahealth.org</li>
+                <li>Fortis Hospitals - reachus@fortishealthcare.com</li>
+                <li>Aster Hospitals - india.corporateoffice@asterdmhealthcare.com</li>
+                <li>HCG Cancer - info@hcgoncology.com</li>
+                <li>Sterling Hospital - info@sterlinghospitals.com</li>
+                <li>Marengo CIMS - info@cims.org</li>
+                <li>Artemis Hospital - enquiry@artemishospitals.com</li>
+                <li>Paras Hospital - contact.patna@parashospitals.com</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "name": "Hospital Lead Email Outreach",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "hours": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Read hospital leads from Google Sheet\nconst leads = [\n  { name: \"Yashoda Hospitals\", email: \"query@yashodamail.com\", city: \"Hyderabad\", status: \"pending\" },\n  { name: \"Kokilaben Hospital\", email: \"info@kdahmails.com\", city: \"Mumbai\", status: \"pending\" },\n  { name: \"Medanta\", email: \"contactus@medanta.org\", city: \"Gurugram\", status: \"pending\" },\n  { name: \"Max Healthcare\", email: \"wecare@maxhealthcare.com\", city: \"Delhi\", status: \"pending\" },\n  { name: \"Apollo Hospitals\", email: \"info@apollohospitals.com\", city: \"Chennai\", status: \"pending\" },\n  { name: \"MIOT International\", email: \"info@miotinternational.com\", city: \"Chennai\", status: \"pending\" },\n  { name: \"Manipal Hospital\", email: \"info@manipalhospitals.com\", city: \"Bangalore\", status: \"pending\" },\n  { name: \"Narayana Health\", email: \"info@narayanahealth.org\", city: \"Bangalore\", status: \"pending\" },\n  { name: \"Fortis Hospitals\", email: \"reachus@fortishealthcare.com\", city: \"Multiple\", status: \"pending\" },\n  { name: \"Aster Hospitals\", email: \"india.corporateoffice@asterdmhealthcare.com\", city: \"Multiple\", status: \"pending\" },\n  { name: \"HCG Cancer\", email: \"info@hcgoncology.com\", city: \"Bangalore\", status: \"pending\" },\n  { name: \"Sterling Hospital\", email: \"info@sterlinghospitals.com\", city: \"Ahmedabad\", status: \"pending\" },\n  { name: \"Marengo CIMS\", email: \"info@cims.org\", city: \"Ahmedabad\", status: \"pending\" },\n  { name: \"Artemis Hospital\", email: \"enquiry@artemishospitals.com\", city: \"Gurugram\", status: \"pending\" },\n  { name: \"Paras Hospital\", email: \"contact.patna@parashospitals.com\", city: \"Patna\", status: \"pending\" }\n];\n\n// Get current index from storage (use workflow variables)\nconst currentIndex = $vars.currentIndex || 0;\nconst currentLead = leads[currentIndex];\n\nif (!currentLead) {\n  // Reset to beginning if we've sent to all\n  $vars.currentIndex = 0;\n  return [{ json: { done: true, message: \"All leads contacted, resetting\" } }];\n}\n\nreturn [{ json: currentLead }];"
+      },
+      "id": "get-lead",
+      "name": "Get Next Lead",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "subject": "🤖 Free AI Voice Agent Demo for {{ $json.name }}",
+        "emailFilter": {
+          "gmailTrigger": {
+            "to": "{{ $json.email }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "gmail-send",
+      "name": "Send Email (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [650, 300],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-creds",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "subject": "AI Voice Agent - Email Sent",
+        "message": "Email sent to: {{ $json.name }} ({{ $json.email }})\nCity: {{ $json.city }}\n\nWorkflow completed successfully."
+      },
+      "id": "notification",
+      "name": "Send Notification",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{ "node": "Get Next Lead", "type": "main", "index": 0 }]]
+    },
+    "Get Next Lead": {
+      "main": [[{ "node": "Send Email (Gmail)", "type": "main", "index": 0 }]]
+    },
+    "Send Email (Gmail)": {
+      "main": [[{ "node": "Send Notification", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": ["email", "outreach", "hospitals"],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-03T09:47:00.000Z",
+  "versionId": "1"
+}
