@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Cloud Setup - Step by Step</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #eee;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #00d4ff;
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #ff6b6b;
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b6b;
+        }
+        
+        h3 {
+            color: #ffd93d;
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+        }
+        
+        .step {
+            background: #16213e;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #00d4ff;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #00d4ff;
+            color: #1a1a2e;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+        
+        .step-title {
+            display: inline;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .step-content {
+            margin-top: 15px;
+            padding-left: 55px;
+        }
+        
+        ul, ol {
+            margin: 10px 0 10px 20px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        code {
+            background: #0f3460;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+        }
+        
+        pre {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .warning {
+            background: #ffcc00;
+            color: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: #00c853;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .screenshot-placeholder {
+            background: #333;
+            border: 2px dashed #666;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #888;
+            margin: 15px 0;
+        }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,212,255,0.3);
+        }
+        
+        .nav-btn:hover {
+            background: #00a8cc;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #333;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #ff6b6b);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .node-card {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .node-icon {
+            font-size: 30px;
+        }
+        
+        .node-name {
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .node-desc {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        a {
+            color: #00d4ff;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+        }
+        
+        .checkbox input {
+            width: 20px;
+            height: 20px;
+            accent-color: #00d4ff;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .step-content { padding-left: 0; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="container">
+        <h1>🤖 n8n Cloud Setup - Step by Step</h1>
+        
+        <!-- STEP 1 -->
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Create n8n Cloud Account</span>
+            
+            <div class="step-content">
+                <ol>
+                    <li>Open Chrome browser</li>
+                    <li>Go to: <code>https://n8n.io/cloud</code></li>
+                    <li>Click <strong>"Get Started Free"</strong></li>
+                    <li>Choose signup method:</li>
+                </ol>
+                
+                <div style="margin-left: 30px; margin-top: 10px;">
+                    <h3>Option A: GitHub (Recommended)</h3>
+                    <ul>
+                        <li>Click "Sign up with GitHub"</li>
+                        <li>Authorize n8n on GitHub</li>
+                    </ul>
+                    
+                    <h3>Option B: Email</h3>
+                    <ul>
+                        <li>Enter your email address</li>
+                        <li>Check inbox for verification email</li>
+                        <li>Click verification link</li>
+                    </ul>
+                </div>
+                
+                <div class="success">
+                    ✅ You'll see the n8n dashboard after signup!
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 2 -->
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Connect Gmail Account</span>
+            
+            <div class="step-content">
+                <ol>
+                    <li>Click <strong>⚙️ Settings</strong> (top-right corner)</li>
+                    <li>Click <strong>"Credentials"</strong> in left menu</li>
+                    <li>Click <strong>"+ New Credential"</strong></li>
+                    <li>Search for <code>Gmail</code> or scroll down</li>
+                    <li>Click <strong>"Gmail OAuth2"</strong></li>
+                </ol>
+                
+                <pre>
+Steps in popup:
+1. Click "Sign in with Google"
+2. Select your Gmail account
+3. Click "Allow" for permissions
+4. Name: "Gmail - Hospital Outreach"
+5. Click "Save"</pre>
+                
+                <div class="success">
+                    ✅ You should see green checkmark next to Gmail credential!
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 3 -->
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Import the Workflow</span>
+            
+            <div class="step-content">
+                <ol>
+                    <li>Click <strong>"Create Workflow"</strong> (big blue button)</li>
+                    <li>You'll see an empty canvas</li>
+                    <li>Look for <strong>"Import from JSON"</strong> (top-left menu)</li>
+                    <li>Click it!</li>
+                </ol>
+                
+                <pre>
+In popup:
+1. Copy this link content: https://gajanan8055.github.io/n8n-workflows/hospital-email-outreach.json
+2. Or download file above
+3. Paste JSON into the text area
+4. Click "Import"</pre>
+                
+                <h3>You should see 4 nodes:</h3>
+                <div class="node-card">
+                    <span class="node-icon">⏰</span>
+                    <div>
+                        <div class="node-name">Schedule Trigger</div>
+                        <div class="node-desc">Runs every 24 hours at 9 AM</div>
+                    </div>
+                </div>
+                <div class="node-card">
+                    <span class="node-icon">📋</span>
+                    <div>
+                        <div class="node-name">Get Next Lead</div>
+                        <div class="node-desc">Gets next hospital from list</div>
+                    </div>
+                </div>
+                <div class="node-card">
+                    <span class="node-icon">📧</span>
+                    <div>
+                        <div class="node-name">Send Email</div>
+                        <div class="node-desc">Sends Gmail to hospital</div>
+                    </div>
+                </div>
+                <div class="node-card">
+                    <span class="node-icon">🔔</span>
+                    <div>
+                        <div class="node-name">Notification</div>
+                        <div class="node-desc">Notifies you when sent</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 4 -->
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Configure Each Node</span>
+            
+            <div class="step-content">
+                <h3>4.1 Schedule Trigger (Double-click it)</h3>
+                <pre>
+Field: Days
+Hours: 24
+
+Field: At hour  
+Value: 9
+
+Click "Save"</pre>
+                
+                <h3>4.2 Get Next Lead (Double-click it)</h3>
+                <pre>
+No changes needed - code already has all 15 hospitals!
+Just click "Save"</pre>
+                
+                <h3>4.3 Gmail Node (Double-click it)</h3>
+                <pre>
+Credential: Select "Gmail - Hospital Outreach"
+From: Your email (should auto-fill)
+
+Click "Save"</pre>
+                
+                <h3>4.4 Notification (Double-click it)</h3>
+                <pre>
+Leave as is for now (optional)
+Click "Save"</pre>
+            </div>
+        </div>
+        
+        <!-- STEP 5 -->
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Save & Activate</span>
+            
+            <div class="step-content">
+                <ol>
+                    <li>Click <strong>"Save"</strong> button (top-right)</li>
+                    <li>Name your workflow: <code>Hospital Email Outreach</code></li>
+                    <li>Click <strong>toggle switch</strong> near Save to turn <span style="color:#00c853;">🟢 ON</span></li>
+                </ol>
+                
+                <div class="success">
+                    🎉 "Workflow activated" message shows!
+                </div>
+                
+                <div class="warning">
+                    ⚠️ Workflow now runs automatically at 9 AM daily!
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 6 -->
+        <div class="step">
+            <span class="step-number">6</span>
+            <span class="step-title">Test It</span>
+            
+            <div class="step-content">
+                <ol>
+                    <li>Click <strong>"Test Workflow"</strong> (NOT Activate)</li>
+                    <li>Wait 10 seconds</li>
+                    <li>Check your Gmail <strong>Sent</strong> folder</li>
+                    <li>You should see email to Yashoda Hospitals!</li>
+                </ol>
+                
+                <div class="success">
+                    ✅ First email sent to query@yashodamail.com!
+                </div>
+                
+                <h3>To check executions:</h3>
+                <ul>
+                    <li>Click <strong>"Executions"</strong> in left menu</li>
+                    <li>Green = success ✅</li>
+                    <li>Red = failed ❌</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- AUTOMATIC SCHEDULE -->
+        <div class="step">
+            <span class="step-number">📅</span>
+            <span class="step-title">What Happens Automatically</span>
+            
+            <div class="step-content">
+                <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
+                    <tr style="border-bottom: 1px solid #333;">
+                        <th style="padding: 10px; text-align: left;">Day</th>
+                        <th style="padding: 10px; text-align: left;">Email Sent To</th>
+                        <th style="padding: 10px; text-align: left;">Status</th>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #333;">
+                        <td style="padding: 10px;">Day 1, 9 AM</td>
+                        <td style="padding: 10px;">Yashoda Hospitals</td>
+                        <td style="padding: 10px;">✅ Sent</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #333;">
+                        <td style="padding: 10px;">Day 2, 9 AM</td>
+                        <td style="padding: 10px;">Kokilaben Hospital</td>
+                        <td style="padding: 10px;">⏳ Pending</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #333;">
+                        <td style="padding: 10px;">Day 3, 9 AM</td>
+                        <td style="padding: 10px;">Medanta</td>
+                        <td style="padding: 10px;">⏳ Pending</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #333;">
+                        <td style="padding: 10px;">...</td>
+                        <td style="padding: 10px;">...</td>
+                        <td style="padding: 10px;">⏳ Pending</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px;">Day 15, 9 AM</td>
+                        <td style="padding: 10px;">Paras Hospital</td>
+                        <td style="padding: 10px;">⏳ Pending</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- TROUBLESHOOTING -->
+        <div class="step">
+            <span class="step-number">🔧</span>
+            <span class="step-title">Troubleshooting</span>
+            
+            <div class="step-content">
+                <h3>Error: "Authentication failed"</h3>
+                <ol>
+                    <li>Settings → Credentials</li>
+                    <li>Delete Gmail credential</li>
+                    <li>Create new Gmail credential</li>
+                </ol>
+                
+                <h3>Error: "Too many emails"</h3>
+                <ol>
+                    <li>Check Gmail sent folder</li>
+                    <li>You may have already sent to this person</li>
+                    <li>Wait 24 hours for next email</li>
+                </ol>
+                
+                <h3>No emails being sent</h3>
+                <ol>
+                    <li>Check workflow toggle is 🟢 ON</li>
+                    <li>Check Executions for errors</li>
+                    <li>Click "Test Workflow" to run manually</li>
+                </ol>
+                
+                <h3>Start over from first hospital</h3>
+                <ol>
+                    <li>Settings → Variables</li>
+                    <li>Find <code>leadIndex</code></li>
+                    <li>Set value to <code>0</code></li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="success" style="text-align: center; margin: 40px 0;">
+            <h2>🎉 YOU'RE ALL SET!</h2>
+            <p>1 email sent automatically every day at 9 AM</p>
+            <p>All 15 hospitals on rotation, forever!</p>
+        </div>
+        
+        <div style="text-align: center; margin: 40px 0; padding: 30px; background: #16213e; border-radius: 15px;">
+            <h3 style="color: #00d4ff;">Need Help?</h3>
+            <p>Share screenshot of any error and I'll help!</p>
+            <p style="margin-top: 15px;">
+                <strong>📱 +91 8055032265</strong><br>
+                <strong>📧 gajanansonwane63@gmail.com</strong>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Simple progress bar
+        window.addEventListener('scroll', function() {
+            let scrollTop = document.documentElement.scrollTop;
+            let scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            let progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        });
+    </script>
+</body>
+</html>
